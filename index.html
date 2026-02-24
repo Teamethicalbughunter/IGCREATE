@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Account Creator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 600px;
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .step {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .step h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .step h3 span {
+            background: #667eea;
+            color: white;
+            width: 24px;
+            height: 24px;
+            display: inline-block;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+            margin-bottom: 10px;
+        }
+
+        .btn:hover {
+            background: #5a67d8;
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .btn-small {
+            background: #48bb78;
+            padding: 10px 20px;
+            font-size: 14px;
+            width: auto;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .btn-small:hover {
+            background: #38a169;
+        }
+
+        .btn-secondary {
+            background: #718096;
+        }
+
+        .btn-secondary:hover {
+            background: #4a5568;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #1a202c;
+            border-radius: 10px;
+            color: #fff;
+            display: none;
+        }
+
+        .result h3 {
+            color: #48bb78;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .result pre {
+            background: #2d3748;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 12px;
+            color: #a0aec0;
+            margin-top: 15px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .result-item {
+            margin-bottom: 10px;
+            padding: 10px;
+            background: #2d3748;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .result-item strong {
+            color: #667eea;
+            display: inline-block;
+            min-width: 100px;
+        }
+
+        .result-item span {
+            color: #48bb78;
+            word-break: break-all;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .status {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .status.success {
+            background: #c6f6d5;
+            color: #22543d;
+            display: block;
+        }
+
+        .status.error {
+            background: #fed7d7;
+            color: #742a2a;
+            display: block;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #999;
+            font-size: 12px;
+        }
+
+        .copy-btn {
+            background: #4a5568;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .copy-btn:hover {
+            background: #2d3748;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📱 Instagram Account Creator</h1>
+            <p>Create Instagram accounts automatically</p>
+        </div>
+
+        <!-- Step 1: Enter Email -->
+        <div class="step" id="step1">
+            <h3><span>1</span>Enter Your Email</h3>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="example@gmail.com" required>
+            </div>
+            <button class="btn" onclick="sendCode()" id="sendCodeBtn">Send Verification Code</button>
+            <div class="loading" id="loading1"></div>
+            <div class="status" id="status1"></div>
+        </div>
+
+        <!-- Step 2: Enter Code -->
+        <div class="step" id="step2" style="display: none;">
+            <h3><span>2</span>Enter Verification Code</h3>
+            <div class="form-group">
+                <label for="code">6-Digit Code</label>
+                <input type="text" id="code" placeholder="123456" maxlength="6" pattern="[0-9]{6}" required>
+            </div>
+            <button class="btn" onclick="verifyAndCreate()" id="verifyBtn">Verify & Create Account</button>
+            <div class="button-group">
+                <button class="btn-small" onclick="resendCode()">Resend Code</button>
+                <button class="btn-small btn-secondary" onclick="goBack()">Back</button>
+            </div>
+            <div class="loading" id="loading2"></div>
+            <div class="status" id="status2"></div>
+        </div>
+
+        <!-- Result Section -->
+        <div class="result" id="result">
+            <h3>✅ Account Created Successfully!</h3>
+            <div id="accountDetails"></div>
+            <button class="copy-btn" onclick="copyToClipboard()">📋 Copy All Details</button>
+            <button class="btn btn-small" onclick="resetForm()" style="margin-top: 15px;">Create Another Account</button>
+        </div>
+
+        <div class="footer">
+            <p>© 2024 Instagram Account Creator API</p>
+        </div>
+    </div>
+
+    <script>
+        let currentEmail = '';
+        let currentAccountDetails = null;
+
+        async function sendCode() {
+            const email = document.getElementById('email').value;
+            
+            if (!email || !email.includes('@')) {
+                showStatus('status1', 'Please enter a valid email address', 'error');
+                return;
+            }
+
+            currentEmail = email;
+            
+            document.getElementById('sendCodeBtn').disabled = true;
+            document.getElementById('loading1').style.display = 'block';
+            showStatus('status1', '', '');
+            
+            try {
+                const response = await fetch('/send-code', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email: email })
+                });
+
+                const data = await response.json();
+                
+                document.getElementById('loading1').style.display = 'none';
+                
+                if (data.success) {
+                    showStatus('status1', '✅ Verification code sent! Check your email.', 'success');
+                    
+                    // Show step 2
+                    document.getElementById('step1').style.display = 'none';
+                    document.getElementById('step2').style.display = 'block';
+                    
+                    // Auto-focus code input
+                    document.getElementById('code').focus();
+                } else {
+                    showStatus('status1', '❌ ' + (data.error || 'Failed to send code'), 'error');
+                    document.getElementById('sendCodeBtn').disabled = false;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('loading1').style.display = 'none';
+                showStatus('status1', '❌ Network error. Please try again.', 'error');
+                document.getElementById('sendCodeBtn').disabled = false;
+            }
+        }
+
+        async function resendCode() {
+            document.getElementById('verifyBtn').disabled = true;
+            document.getElementById('loading2').style.display = 'block';
+            showStatus('status2', '', '');
+            
+            try {
+                const response = await fetch('/send-code', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email: currentEmail })
+                });
+
+                const data = await response.json();
+                
+                document.getElementById('loading2').style.display = 'none';
+                
+                if (data.success) {
+                    showStatus('status2', '✅ New code sent! Check your email.', 'success');
+                } else {
+                    showStatus('status2', '❌ ' + (data.error || 'Failed to resend code'), 'error');
+                }
+                
+                document.getElementById('verifyBtn').disabled = false;
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('loading2').style.display = 'none';
+                showStatus('status2', '❌ Network error. Please try again.', 'error');
+                document.getElementById('verifyBtn').disabled = false;
+            }
+        }
+
+        async function verifyAndCreate() {
+            const code = document.getElementById('code').value;
+            
+            if (!code || code.length !== 6 || !/^\d+$/.test(code)) {
+                showStatus('status2', 'Please enter a valid 6-digit code', 'error');
+                return;
+            }
+
+            document.getElementById('verifyBtn').disabled = true;
+            document.getElementById('loading2').style.display = 'block';
+            showStatus('status2', '', '');
+            
+            try {
+                const response = await fetch('/verify-code', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        email: currentEmail,
+                        code: code 
+                    })
+                });
+
+                const data = await response.json();
+                
+                document.getElementById('loading2').style.display = 'none';
+                
+                if (data.success) {
+                    currentAccountDetails = data.account_details;
+                    
+                    // Hide step 2 and show results
+                    document.getElementById('step2').style.display = 'none';
+                    document.getElementById('result').style.display = 'block';
+                    
+                    // Display account details
+                    displayAccountDetails(data.account_details);
+                } else {
+                    showStatus('status2', '❌ ' + (data.error || 'Verification failed'), 'error');
+                    document.getElementById('verifyBtn').disabled = false;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('loading2').style.display = 'none';
+                showStatus('status2', '❌ Network error. Please try again.', 'error');
+                document.getElementById('verifyBtn').disabled = false;
+            }
+        }
+
+        function displayAccountDetails(details) {
+            const container = document.getElementById('accountDetails');
+            
+            const detailsHTML = Object.entries(details).map(([key, value]) => `
+                <div class="result-item">
+                    <strong>${key}:</strong>
+                    <span>${value}</span>
+                </div>
+            `).join('');
+            
+            container.innerHTML = detailsHTML + `
+                <pre>{
+    "UserName": "${details.UserName}",
+    "PassWord": "${details.PassWord}",
+    "Sessionid": "${details.Sessionid}",
+    "Csrftoken": "${details.Csrftoken}",
+    "Ds_user_id": "${details.Ds_user_id}",
+    "Ig_did": "${details.Ig_did}",
+    "Rur": "${details.Rur}",
+    "Mid": "${details.Mid}",
+    "Datr": "${details.Datr}"
+}</pre>
+            `;
+        }
+
+        function copyToClipboard() {
+            if (!currentAccountDetails) return;
+            
+            const text = Object.entries(currentAccountDetails)
+                .map(([key, value]) => `${key}: ${value}`)
+                .join('\n');
+            
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Account details copied to clipboard!');
+            }).catch(() => {
+                alert('Failed to copy. Please copy manually.');
+            });
+        }
+
+        function goBack() {
+            document.getElementById('step2').style.display = 'none';
+            document.getElementById('step1').style.display = 'block';
+            document.getElementById('code').value = '';
+            document.getElementById('sendCodeBtn').disabled = false;
+            document.getElementById('verifyBtn').disabled = false;
+            showStatus('status2', '', '');
+        }
+
+        function resetForm() {
+            document.getElementById('email').value = '';
+            document.getElementById('code').value = '';
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('step2').style.display = 'none';
+            document.getElementById('step1').style.display = 'block';
+            document.getElementById('sendCodeBtn').disabled = false;
+            document.getElementById('verifyBtn').disabled = false;
+            showStatus('status1', '', '');
+            showStatus('status2', '', '');
+            currentAccountDetails = null;
+        }
+
+        function showStatus(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = 'status ' + type;
+        }
+
+        // Allow Enter key in inputs
+        document.getElementById('email').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendCode();
+            }
+        });
+
+        document.getElementById('code').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                verifyAndCreate();
+            }
+        });
+    </script>
+</body>
+</html>
